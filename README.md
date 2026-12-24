@@ -1,31 +1,36 @@
-# SQL Portfolio
+# SQL Portfolio: Email Activity, Revenue and User Analytics
 
-Welcome to my SQL portfolio! This repository contains scripts I wrote to analyze various business datasets. The primary focus of these projects is data extraction, transformation, and calculating key business metrics.
+BigQuery queries that turn raw e-commerce tables (sessions, accounts, emails, orders) into business metrics.
 
-## 🛠 Tools & Technologies
-* **Dialect:** Google Standard SQL (BigQuery)
-* **Techniques used:** Joins, CTEs (Common Table Expressions), Window Functions, Data Aggregation, Date/Time Manipulation.
+**Tools:** BigQuery (GoogleSQL) · Looker Studio
+**Techniques:** CTEs · window functions · multi-table joins · `UNION ALL` · conditional aggregation
 
-## 📂 Projects Overview
+## Queries
 
-### 1. Emails Sent by Month (with & without CTEs)
-* **Goal:**  / Calculate the percentage of emails sent to each account during the month out of the total number of emails.
-Determine the first and last date an email was sent for each account during the month.
-* **Key Skills:** Aggregation, joining multiple relational tables (`email_sent`, `account_session`, `session`), and calculating activity percentages.
-* **Files:** `Emails_Sent_by_Month.sql`, `Emails_Sent_by_Month_with_CTEs.sql`
+### 1. Which countries bring the most accounts and emails?
+**File:** [`Top_10_Countries_Email_Metrics.sql`](Top_10_Countries_Email_Metrics.sql)
 
-### 2. Revenue by Device and Continent with Sessions
-* **Goal:** Aggregate global revenue statistics broken down by device type (mobile vs. desktop) and calculate the percentage of total revenue for each continent.
-* **Key Skills:** Window functions (`SUM() OVER()`), conditional aggregation (`CASE WHEN`), and complex `LEFT JOIN` logic to combine sales, registration, and session data.
-* **File:** `Revenue_by_Device_and_Continent_with_Sessions.sql`
+Combines account creation and email activity (sent, opened, visited) in one table, then ranks countries by accounts and by emails sent.
 
-### 3. Email Marketing Performance & Top 10 Countries
-* **Goal:** Merge account creation data with email engagement metrics to rank the Top 10 countries by user acquisition and messaging volume.
-* **Key Skills:** `UNION ALL` for combining different data granularities, multi-level CTEs, Data Deduplication, and advanced window functions (`DENSE_RANK()`).
-* **Dashboard:** [[Interactive Looker Studio Report](https://datastudio.google.com/reporting/43c2984a-854f-448b-8026-40b54131ade8)] 📊<img width="1503" height="1114" alt="{39DC18AA-47C5-4434-B26E-127D1EDA7ADC}" src="https://github.com/user-attachments/assets/0f4b4d17-32c6-471f-975a-ef24c1b9a80b" />
+**How:** accounts and emails have different dates, so each metric is calculated separately and combined with `UNION ALL`. `SUM() OVER` and `DENSE_RANK()` then keep the countries that are in the top 10 by either metric.
 
+📊 **[Open the interactive dashboard](https://datastudio.google.com/reporting/43c2984a-854f-448b-8026-40b54131ade8)**
 
-* **File:** `Top_10_Countries_Email_Metrics_Module_Task.sql`
+### 2. How is revenue split by continent and device?
+**File:** [`Revenue_by_Device_and_Continent_with_Sessions.sql`](Revenue_by_Device_and_Continent_with_Sessions.sql)
+
+Returns revenue, mobile and desktop revenue, share of total, accounts, verified accounts and sessions for each continent.
+
+**How:** each metric is aggregated in its own CTE before joining, which prevents duplicated rows from inflating revenue.
+
+### 3. What share of monthly emails goes to each account?
+**Files:** [`Emails_Sent_by_Month.sql`](Emails_Sent_by_Month.sql) (window functions) · [`Emails_Sent_by_Month_with_CTEs.sql`](Emails_Sent_by_Month_with_CTEs.sql) (CTEs)
+
+Calculates each account's share of all emails sent in a month, with its first and last email date. Solved in two ways to compare the approaches.
+
+## Data
+
+The queries use an e-commerce training dataset in a private BigQuery project. Comments inside the files are in Ukrainian.
 
 ---
-*Feel free to explore the code to see my analytical approach!*
+**Bohdan Chopovskyi** · [LinkedIn](https://www.linkedin.com/in/bohdan-chopovskyi-2b678242b) · [Tableau Public](https://public.tableau.com/app/profile/bohdan.chopovskyi/vizzes)
